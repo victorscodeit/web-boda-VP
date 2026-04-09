@@ -8,7 +8,7 @@ const faqs = [
   },
   {
     q: '¿Dónde puedo aparcar en Argentona?',
-    a: 'Al lado del Saló de Pedra y alrededores hay roja de aparcamiento; con reloj puedes aparcar 1h 30min aparcado.',
+    a: 'Al lado del Saló de Pedra y alrededores hay roja de aparcamiento; con reloj puedes aparcar 1h 30min.',
   },
   {
     q: '¿Dónde puedo aparcar en el restaurante La Vinya?',
