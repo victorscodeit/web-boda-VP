@@ -409,7 +409,7 @@
 .rsvp__wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 19.5rem);
+  width: min(100%, 22.5rem);
   margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -472,6 +472,66 @@
 .rsvp__field:focus {
   outline: 2px solid rgba(26, 26, 26, 0.9);
   outline-offset: 1px;
+}
+
+.rsvp__menu {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  border: 2px solid rgba(26, 26, 26, 0.75);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.rsvp__menu-legend {
+  padding: 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: #1a1a1a;
+}
+
+.rsvp__menu-hint {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.rsvp__menu-sub {
+  margin: 0.65rem 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.rsvp__menu-sub:first-of-type {
+  margin-top: 0.35rem;
+}
+
+.rsvp__radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rsvp__radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+.rsvp__radio input {
+  margin: 0.2rem 0 0;
+  flex-shrink: 0;
+  accent-color: #3d3d3d;
 }
 
 .rsvp__submit {
@@ -629,9 +689,12 @@
 
   .hero__content,
   .timeline,
-  .rsvp__wrap,
   .faq {
     width: min(100%, 26rem);
+  }
+
+  .rsvp__wrap {
+    width: min(100%, 30rem);
   }
 
   .locations__card {
