@@ -1,28 +1,45 @@
 import { useState } from 'react'
+import {
+  WEB3FORMS_ACCESS_KEY,
+  WEB3FORMS_SUBMIT_URL,
+} from '../config/rsvpWeb3'
 
-const FORMSPREE =
-  import.meta.env.VITE_FORMSPREE_URL ?? ''
+type Web3FormsResponse = { success?: boolean; message?: string }
 
 export function RsvpSection() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!FORMSPREE) {
+    if (!WEB3FORMS_ACCESS_KEY) {
       setStatus('err')
       return
     }
     const form = e.currentTarget
     setStatus('sending')
     try {
-      const data = new FormData(form)
-      const res = await fetch(FORMSPREE, {
+      const fd = new FormData(form)
+      const body = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: 'RSVP Boda Patri y Víctor',
+        nombre: String(fd.get('nombre') ?? '').trim(),
+        acompanante: String(fd.get('acompanante') ?? '').trim(),
+        intolerancias: String(fd.get('intolerancias') ?? '').trim(),
+      }
+
+      const res = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(body),
       })
-      setStatus(res.ok ? 'ok' : 'err')
-      if (res.ok) form.reset()
+
+      const data = (await res.json().catch(() => ({}))) as Web3FormsResponse
+      const ok = res.ok && data.success === true
+      setStatus(ok ? 'ok' : 'err')
+      if (ok) form.reset()
     } catch {
       setStatus('err')
     }
@@ -39,7 +56,7 @@ export function RsvpSection() {
             className="rsvp__field"
             name="nombre"
             type="text"
-            placeholder="Nombre y Apellidos"
+            placeholder="Nombre y apellidos"
             required
             autoComplete="name"
           />
@@ -47,14 +64,8 @@ export function RsvpSection() {
             className="rsvp__field"
             name="acompanante"
             type="text"
-            placeholder="Nombre y Apellidos Acompañante"
+            placeholder="Nombre y apellidos acompañante"
             autoComplete="name"
-          />
-          <input
-            className="rsvp__field"
-            name="autobus"
-            type="text"
-            placeholder="¿Necesitarás servicio de autobús?"
           />
           <input
             className="rsvp__field"
@@ -62,9 +73,8 @@ export function RsvpSection() {
             type="text"
             placeholder="¿Tienes alguna intolerancia?"
           />
-          <input type="hidden" name="_subject" value="RSVP Boda Victor y Patricia" />
           <button className="rsvp__submit" type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Enviando…' : 'RSVP'}
+            {status === 'sending' ? 'Enviando…' : 'Enviar'}
           </button>
           {status === 'ok' ? (
             <p className="rsvp__msg rsvp__msg--ok" role="status">
@@ -73,9 +83,9 @@ export function RsvpSection() {
           ) : null}
           {status === 'err' ? (
             <p className="rsvp__msg rsvp__msg--err" role="alert">
-              {FORMSPREE
+              {WEB3FORMS_ACCESS_KEY
                 ? 'No se ha podido enviar. Probáis de nuevo más tarde.'
-                : 'Configurad VITE_FORMSPREE_URL en Vercel (Formspree) para activar el envío.'}
+                : 'Configura Web3Forms (gratis): crea una clave en web3forms.com y pégala en src/config/rsvpWeb3.ts o en VITE_WEB3FORMS_ACCESS_KEY.'}
             </p>
           ) : null}
         </form>

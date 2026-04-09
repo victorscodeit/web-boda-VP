@@ -1,21 +1,18 @@
 import { useState } from 'react'
 
 const faqs = [
-  {
-    q: '¿Pueden ir niños?',
-    a: '¡Por supuesto! Habrá espacio y ambiente para familias. Si necesitáis trona o menú infantil, indicadlo en el RSVP.',
-  },
+  
   {
     q: '¿Cuál es el dresscode?',
     a: 'Etiqueta elegante. Evitad el blanco puro y el color reservado para la novia, por favor.',
   },
   {
-    q: '¿A qué hora son los buses?',
-    a: 'Os enviaremos los horarios y puntos de recogida por WhatsApp o correo con antelación a la fecha.',
+    q: '¿Dónde puedo aparcar en Argentona?',
+    a: 'Existe al lado del Saló de Pedra y alrededores zona roja de aparcamiento, que con reloj puedes estar 1h 30min aparcado.',
   },
   {
-    q: '¿Dónde me puedo peinar?',
-    a: 'En Argentona y alrededores hay buenas opciones; si queréis recomendaciones concretas, escribidnos y os pasamos contactos.',
+    q: '¿Dónde puedo aparcar en el restaurante La Vinya?',
+    a: 'En el mismo restaurante se dispone de aparcamiento.',
   },
   {
     q: '¿Y si tengo más preguntas?',

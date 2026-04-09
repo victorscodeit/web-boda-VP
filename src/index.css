@@ -1,4 +1,19 @@
+@font-face {
+  font-family: 'Itadakimase Stylistic';
+  src: url('/fonts/itadakimase-stylistic-demo.otf') format('opentype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Itadakimase';
+  src: url('/fonts/itadakimase-demo.otf') format('opentype');
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --global-paper-texture: url('/images/global-paper-texture.png');
   --cream: #fefbf7;
   --paper: #fdfbf9;
   --muted: #f5f2ed;
@@ -6,11 +21,11 @@
   --ink-soft: #2a2a2a;
   --line: rgba(10, 10, 10, 0.18);
   --rsvp-btn: #9a9a9a;
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-script: 'Great Vibes', cursive;
-  --font-sans: 'Montserrat', system-ui, sans-serif;
-  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-display: 'Itadakimase Stylistic', cursive;
+  --font-script: 'Itadakimase Stylistic', cursive;
+  --font-serif: 'Itadakimase', cursive;
+  --font-sans: 'Itadakimase', cursive;
+  --font-ui: 'Itadakimase', cursive;
 }
 
 *,
@@ -21,22 +36,33 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: calc(16px + 1.333px);
+  min-height: 100dvh;
+  background-color: var(--cream);
+  background-image: var(--global-paper-texture);
+  background-size: auto;
+  background-position: 0 0;
+  background-repeat: repeat;
+  background-attachment: scroll;
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--cream);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 16px;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 #root {
   min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  background: transparent;
 }
 
 button,
