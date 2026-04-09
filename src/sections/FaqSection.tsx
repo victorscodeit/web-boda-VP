@@ -4,19 +4,19 @@ const faqs = [
   
   {
     q: '¿Cuál es el dresscode?',
-    a: 'Etiqueta elegante. Evitad el blanco puro y el color reservado para la novia, por favor.',
+    a: 'Etiqueta elegante. Evitad el blanco puro y el color reservado para la novia, por favor =P',
   },
   {
     q: '¿Dónde puedo aparcar en Argentona?',
-    a: 'Existe al lado del Saló de Pedra y alrededores zona roja de aparcamiento, que con reloj puedes estar 1h 30min aparcado.',
+    a: 'Al lado del Saló de Pedra y alrededores hay roja de aparcamiento; con reloj puedes aparcar 1h 30min aparcado.',
   },
   {
     q: '¿Dónde puedo aparcar en el restaurante La Vinya?',
-    a: 'En el mismo restaurante se dispone de aparcamiento.',
+    a: 'El restaurante dispone de aparcamiento propio.',
   },
   {
     q: '¿Y si tengo más preguntas?',
-    a: 'Escribidnos sin problema: estaremos encantados de ayudaros.',
+    a: 'Escribidnos sin problema, estaremos encantados de ayudaros.',
   },
 ]
 
