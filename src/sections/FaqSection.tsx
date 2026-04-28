@@ -4,7 +4,7 @@ const faqs = [
   
   {
     q: '¿Cuál es el dresscode?',
-    a: 'Etiqueta elegante. Evitad el blanco puro y el color reservado para la novia, por favor =P',
+    a: 'Etiqueta elegante.',
   },
   {
     q: '¿Dónde puedo aparcar en Argentona?',

@@ -6,11 +6,11 @@ import {
 
 type Web3FormsResponse = { success?: boolean; message?: string }
 
-const PRIMER_1 = 'Bogavante vivo a la plancha'
-const PRIMER_2 = 'Canelón XL de setas'
-const SEGON_1 = 'Filete de ternera a la brasa'
+const PRIMER_1 = 'Llàmantol viu a la planxa'
+const PRIMER_2 = 'Caneló XL de bolets'
+const SEGON_1 = 'Filet de vaca a la brasa'
 const SEGON_2 =
-  'Suquet de cola de rape con mejillones, almejas y cigala'
+  'Suquet de cua de rap amb musclo, cloïssa i escamerlà'
 
 export function RsvpSection() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
